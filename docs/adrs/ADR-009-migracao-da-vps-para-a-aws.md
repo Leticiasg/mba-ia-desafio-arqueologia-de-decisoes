@@ -38,12 +38,13 @@ Needs Input: o motivo da migração, quem decidiu e quando a decisão foi tomada
 ### Positivas
 
 - O banco e o Redis viraram serviços gerenciados. Em 2022, a DPO registrou que o banco na AWS já tinha criptografia de disco ativada (e-mail de 2022-05-03).
-- A aplicação passou a poder rodar atrás de um balanceador. O commit `69b2887` (2021-05-11) prepara o código para isso, e em 2021-08-09 entrou a segunda instância (Slack, 2021-08-10).
+- A aplicação passou a poder rodar atrás de um balanceador. O commit `69b2887` (2021-05-11) prepara o código para isso, com `TrustProxies` aceitando qualquer proxy, e em 2021-08-09 entrou a segunda instância (Slack, 2021-08-10).
 
 ### Negativas
 
 - Rodar com duas instâncias expôs o estado guardado no disco local de cada uma: anexos sumindo e usuários deslogados (Slack, 2021-08-10). Isso levou às decisões de [ADR-010](ADR-010-anexos-no-s3-com-url-temporaria.md) e [ADR-011](ADR-011-sessao-no-redis.md).
 - Os scripts da VPS saíram do repositório em `cad4e26` (2021-06-08), e nada entrou no lugar. O repositório não tem infraestrutura como código nem a pipeline de deploy citada no postmortem de 2022. Needs Input: onde está essa configuração.
+- O upgrade `40d1dc9` (2023-07-11) voltou o `TrustProxies` ao padrão, sem proxy confiável. Needs Input: se foi intencional.
 - Em 2022, o limite de conexões do RDS aparece como preocupação (ata de 2022-05-20, opção b).
 - Needs Input: o custo antes e depois da migração.
 
@@ -53,7 +54,8 @@ Needs Input: o motivo da migração, quem decidiu e quando a decisão foi tomada
   - `69b2887` (2021-05-11, configuração para rodar atrás do load balancer);
   - `cad4e26` (2021-06-08, remove o script de deploy da VPS);
   - `d93c79b` (2021-06-15, scheduler em contêiner próprio);
-  - `3f8c39d` (2021-06-22, rota de health check).
+  - `3f8c39d` (2021-06-22, rota de health check);
+  - `40d1dc9` (2023-07-11, `TrustProxies` volta ao padrão).
 - Arquivos:
   - `app/Http/Middleware/TrustProxies.php`, `routes/web.php` (rota `/health`) e `docs/ARQUITETURA.md`, que ainda descreve a VPS;
   - `scripts/deploy.sh`, `scripts/crontab` e `scripts/supervisor/horalis-worker.conf`, que existiram até `cad4e26`.

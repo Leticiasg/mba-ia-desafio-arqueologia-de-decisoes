@@ -14,6 +14,8 @@ amended-by: [ADR-014, ADR-016]
   - amended by [ADR-014](ADR-014-whatsapp-como-canal-principal-com-fallback-sms.md)
   - amended by [ADR-016](ADR-016-remocao-do-canal-de-email.md)
 
+A dependência da ADR-005 é técnica: `850b301` põe a interface dentro do job da fila. Nenhuma conversa fala em dependência.
+
 ## Contexto
 
 Até março de 2020, o lembrete só saía por e-mail. Em 2020-03-10, no #arquitetura, Helena contou que tinha conversado com seis clínicas naquela semana e que todas diziam a mesma coisa: o paciente não lê e-mail. Segundo ela, a Odonto Vila Mariana mediu 22% de faltas em fevereiro. As clínicas pediam SMS, e muitas pediam WhatsApp. Juliana respondeu que "whatsapp oficial hoje é bem burocrático. sms dá pra fazer rápido".
@@ -52,7 +54,7 @@ Rafael fez a interface no mesmo dia, e Marcos ligou o Twilio. O SMS entrou em pr
 ### Negativas
 
 - Cada SMS tem custo. Em 2023, Rafael descreveu o SMS como "caro por mensagem" e lido "muito menos que whatsapp". Needs Input: o custo por mensagem. A planilha que Marcos prometeu em 2020-03-11 não está nas fontes.
-- O envio passou a depender da disponibilidade do Twilio. Em 2024-03-11, timeouts do provedor deixaram jobs presos e SMS repetidos (Slack, 2024-03-12).
+- O envio passou a depender da disponibilidade do Twilio. Em 2024-03-11, timeouts do Twilio somados a tempos mal ajustados (job com 120 segundos, worker com 60) deixaram jobs presos e SMS repetidos (Slack, 2024-03-12).
 - Needs Input: o efeito do SMS sobre as faltas entre 2020 e 2023. A única medição nas fontes é a do piloto de WhatsApp de 2023, que não isola o SMS.
 
 ## Evidências

@@ -41,16 +41,16 @@ Needs Input: o que conta como "mudar muito". As fontes não definem.
 ### Positivas
 
 - A versão aparece no log e na rota, e no app basta trocar a base URL, como a Beatriz queria.
-- Os apps antigos continuam funcionando enquanto a v1 existir. Em 2023-08-01, Beatriz registrou que o app 3.0 seguia em `/api/v1` e "não precisou de v2". No HEAD, só existe a v1.
-- A v1 cresceu com mudanças que acrescentam dados sem tirar nada:
-  - paginação da lista (`1cd87ff`);
-  - dados do profissional e do serviço no agendamento (`5da94bb`);
-  - reagendamento pelo campo `reagendar_de` no `POST /agendamentos` (`09c6423`).
+- A URL da v1 continua a mesma. Em 2023-08-01, Beatriz registrou que o app 3.0 seguia em `/api/v1` e "não precisou de v2". No HEAD, só existe a v1.
+- O reagendamento entrou como campo opcional, `reagendar_de`, no `POST /agendamentos` (`09c6423`), sem tirar nada da v1.
 
 ### Negativas
 
-- Houve mudança de comportamento dentro da v1. O commit `7be0a67` (2021-04-06) trocou a resposta de horário ocupado de 422 para 409, duas semanas depois da entrada em produção. Needs Input: se o app foi avisado e se havia regra para esse tipo de mudança.
-- Needs Input: onde está hoje o contrato da v1. Em 2021 o rascunho estava num workspace do Postman (Slack, 2021-02-22), e em 2022-01-19 o link no README estava quebrado. Nenhuma fonte diz onde o contrato ficou depois.
+- Houve mudança de comportamento dentro da v1. O commit `7be0a67` (2021-04-06) trocou a resposta de horário ocupado de 422 para 409, duas semanas depois da entrada em produção. Outras duas mudanças tiraram algo da resposta:
+  - `1cd87ff` (2021-07-13) passou a devolver a lista de agendamentos em páginas de 20;
+  - `5da94bb` (2021-10-05) trocou `profissional_id` e `servico_id` por objetos `profissional` e `servico`.
+- Needs Input: se o app foi avisado dessas mudanças e se havia regra para elas. A conversa de 2021-02-17 dizia que o contrato não podia quebrar.
+- Needs Input: onde está hoje o contrato da v1. Em 2021 o rascunho estava num workspace do Postman (Slack, 2021-02-22), e em 2022-01-19 o link no README estava quebrado e foi arrumado. Desde `dafd64b` (2025-09-16), o `README.md` do sistema listava as rotas e os campos de entrada. Nenhuma fonte diz onde fica o contrato completo, com respostas e erros.
 
 ## Evidências
 
@@ -61,7 +61,10 @@ Needs Input: o que conta como "mudar muito". As fontes não definem.
   - `5d1b376` (2021-03-11, agendamentos do paciente);
   - `b267361` (2021-03-17, cancelamento);
   - `4f09b9c` (2021-03-23, testes da v1);
-  - `7be0a67` (2021-04-06, 409 no conflito).
+  - `7be0a67` (2021-04-06, 409 no conflito);
+  - `1cd87ff` (2021-07-13, paginação);
+  - `5da94bb` (2021-10-05, troca dos campos de id por objetos);
+  - `09c6423` (2024-01-16, reagendamento).
 - Arquivos: `routes/api.php`, `app/Http/Controllers/Api/V1/AgendamentoController.php`, `app/Http/Controllers/Api/V1/HorarioController.php`, `app/Http/Resources/AgendamentoResource.php`, `docs/ARQUITETURA.md`.
 - Rastros: `contexto/slack/arquitetura.md` (2021-02-17, 2021-02-22, 2021-03-24, 2022-01-19, 2023-08-01). O `docs/ARQUITETURA.md` (2019) previa GraphQL, o que diverge do Slack e do código. A ADR segue o Slack e o código, que registram o que foi feito. O documento de 2019 trazia só uma intenção.
 - A data é a da conversa que fechou a decisão. A implementação vai até `4f09b9c` (2021-03-23).

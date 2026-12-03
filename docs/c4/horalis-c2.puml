@@ -46,6 +46,8 @@ note as ambiente
   RDS, ElastiCache e S3 são os nomes de produção que as fontes citam.
   Em desenvolvimento, são contêineres:
   PostgreSQL, Redis e adobe/s3mock (no lugar do S3, por HTTP).
+  Em 2022 havia um balanceador na frente de duas instâncias do app.
+  As fontes não confirmam o nginx nem o scheduler em produção.
 end note
 
 SHOW_LEGEND()

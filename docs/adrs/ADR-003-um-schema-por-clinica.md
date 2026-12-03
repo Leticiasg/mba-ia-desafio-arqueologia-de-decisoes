@@ -17,7 +17,7 @@ depends-on: ADR-001
 
 O sistema ia guardar dados de saúde de pacientes, que a LGPD trata como dados sensíveis. No kickoff de 2019-04-02, Helena levou a orientação do advogado da empresa, Dr. Otávio: os dados de cada clínica deveriam ficar isolados uns dos outros "da forma mais forte que for viável", para que um erro de programação não expusesse pacientes de uma clínica a outra.
 
-Needs Input: o texto do parecer e se era recomendação ou exigência. As fontes só trazem o relato da Helena na ata.
+A ata diz que ele "recomendou" isso, pelo relato da Helena. Needs Input: o texto do parecer, que nenhuma fonte traz.
 
 ## Opções consideradas
 
@@ -30,7 +30,7 @@ Needs Input: se houve outras opções em 2019. Banco por clínica e Row Level Se
 
 Cada clínica ganha um schema próprio. O schema `public` guarda só o que é comum a todas: a tabela `tenants` e a `users`. A aplicação descobre a clínica pelo usuário logado e aponta a conexão para o schema certo em cada requisição. Com schemas separados, "uma consulta esquecida não enxerga outra clínica".
 
-A implementação ficou com o Rafael e levou cerca de duas semanas:
+A implementação ficou com o Rafael e levou cerca de duas semanas. A Juliana ajustou a agenda (`a9fcba1`). As peças:
 
 - o middleware `DefinirSchemaTenant` troca o `search_path` da conexão (`7a4da6a`);
 - as migrations das tabelas de clínica passam para `database/migrations/tenant` e rodam em todos os schemas com `tenants:migrate` (`797ec44`);

@@ -12,7 +12,7 @@ amends: ADR-006
 
 ## Contexto
 
-Desde 2020, os lembretes saíam por um único canal para todos os pacientes, escolhido no `.env` ([ADR-006](ADR-006-sms-pelo-twilio-atras-da-interface-de-canal.md)). Na prática, o canal era o SMS. Já em 2020, as clínicas pediam WhatsApp. O pedido ficou para depois porque, segundo Juliana, o canal oficial era "bem burocrático".
+Desde 2020, os lembretes saíam por um único canal para todos os pacientes, escolhido no `.env` ([ADR-006](ADR-006-sms-pelo-twilio-atras-da-interface-de-canal.md)). O padrão do código era o SMS (`ecca671`), e o anúncio de 2023 diz "sai SMS como antes". Já em 2020, as clínicas pediam WhatsApp. O pedido ficou para depois porque, segundo Juliana, o canal oficial era "bem burocrático".
 
 Em 2023-09-12, Rafael anunciou no #geral os números de um piloto com 40 clínicas, em julho e agosto: as faltas caíram de 18% para 11%.
 

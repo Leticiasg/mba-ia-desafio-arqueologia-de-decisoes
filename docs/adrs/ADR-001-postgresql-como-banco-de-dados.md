@@ -34,7 +34,7 @@ Needs Input: o motivo da escolha. A frase da ata descreve o estado do ambiente (
 
 ### Negativas
 
-- O desenho de tenancy ficou ligado a recursos do Postgres. Em 2022, a ata de tenancy avaliou o Row Level Security do próprio Postgres e o descartou pelo conflito com o pool de conexões e pela falta de domínio do time.
+- O isolamento de 2019 usava o `search_path`, recurso do Postgres. Em 2022, a ata de tenancy avaliou o Row Level Security do próprio Postgres e o descartou pelo conflito com o pool de conexões e pela falta de domínio do time.
 - Needs Input: a versão do RDS em produção e a política de atualização. O compose segue as trocas de versão (`ea99585`, `3962b4f`, `c83bd4a`), mas o Slack de 2024-02-07 registra uma atualização do RDS sem dizer a versão.
 
 ## Evidências

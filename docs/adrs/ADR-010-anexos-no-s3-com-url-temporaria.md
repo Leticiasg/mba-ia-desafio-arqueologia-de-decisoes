@@ -46,7 +46,7 @@ Needs Input: por que 10 minutos de validade. O Slack diz só "poucos minutos".
 
 ### Negativas
 
-- O armazenamento passou a depender de um serviço da AWS. O bucket e a role foram criados à mão em produção, e o repositório não tem a configuração deles. Needs Input: retenção, backup e custo do bucket.
+- O armazenamento passou a depender de um serviço da AWS. Thiago criou o bucket e a role em produção, e o repositório não tem a configuração deles. Needs Input: retenção, backup e custo do bucket.
 - O ambiente de desenvolvimento precisa de um S3 simulado. Começou com MinIO (`72295a3`), como o Slack registra, e hoje é o `adobe/s3mock` (`23ac85a`).
 - O `docs/ARQUITETURA.md` ainda descreve o disco local.
 
@@ -68,4 +68,4 @@ Needs Input: por que 10 minutos de validade. O Slack diz só "poucos minutos".
   - `docs/ARQUITETURA.md` (o modelo anterior).
 
   As fontes não divergem sobre o motivo. Há uma divergência de fato: o Slack fala em MinIO no compose, e no HEAD o compose usa `adobe/s3mock`. O git explica a diferença, porque a troca veio em `23ac85a`.
-- A data é a da conversa em que a decisão foi tomada. O primeiro commit, `72295a3`, é do mesmo dia.
+- A data é a da conversa em que a decisão foi tomada. O primeiro commit, `72295a3`, é do mesmo dia, às 10h40, 25 minutos antes da mensagem do Rafael. As fontes não explicam a ordem.

@@ -34,7 +34,7 @@ No código, a decisão saiu assim:
 
 - **Criptografia (`1be1d22`):** `cpf` (em `Paciente`) e `notas_clinicas` (em `Agendamento`) passaram a ser gravados com o cast `encrypted` do Laravel. A coluna `cpf` virou `text` para caber o valor cifrado.
 - **Hash do CPF (`98ff77d`):** a nova coluna `cpf_hash` guarda um HMAC-SHA256 dos dígitos do CPF, com uma chave própria, `CPF_HASH_KEY`, separada da chave da aplicação. A busca por CPF compara esse hash.
-- **Conversão (`1896d92`):** um comando converteu os dados que já existiam.
+- **Conversão (`1896d92`):** um comando foi criado para converter os dados que já existiam.
 - **Testes (`0b019de`):** a criptografia e a busca ganharam testes.
 
 A ata de 2022-05-20 registra essa criptografia como condição para começar a unificação.
@@ -68,6 +68,6 @@ A ata de 2022-05-20 registra essa criptografia como condição para começar a u
 - Rastros:
   - `contexto/emails/2022-05-03-dpo-criptografia.md`, com o pedido da DPO e o aceite do Rafael em 2022-05-04;
   - `contexto/atas/2022-05-20-reuniao-tenancy.md` (seção "Condição para a migração").
-- As fontes concordam sobre o motivo. A ata repete a exigência da DPO e acrescenta que, sem a separação física, "aumenta o peso dos dados sensíveis em texto claro".
-- Há uma diferença de datas que fica registrada. A ata diz que tudo estava em produção desde 17/05, e o git mostra a criptografia em 05-10, o hash em 05-12 e a conversão em 05-17.
+- As fontes concordam sobre o motivo. A ata adota como condição a recomendação da DPO e acrescenta que, sem a separação física, "aumenta o peso dos dados sensíveis em texto claro".
+- Há uma diferença de datas que fica registrada. A ata diz que os casts e o `cpf_hash` estavam em produção desde 17/05, e o git mostra a criptografia em 05-10, o hash em 05-12 e a conversão em 05-17.
 - A data é a do aceite do Rafael, primeiro registro da decisão tomada. A implementação vai até `0b019de` (2022-05-24).

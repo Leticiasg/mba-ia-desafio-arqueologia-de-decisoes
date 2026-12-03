@@ -28,11 +28,11 @@ Em 2020-02-12, Rafael fechou: "redis + worker dedicado". A partir daí:
 
 - o comando vira `lembretes:enfileirar`, que só seleciona o que precisa sair e despacha um job `EnviarLembreteAgendamento` por lembrete;
 - os jobs vão para a fila `notificacoes`, separada da `default` "pq vai ter outras coisas lá";
-- um worker em contêiner próprio consome a fila.
+- um worker separado consome a fila. As fontes divergem sobre a forma: o Slack de 2020-02-17 fala em "container `worker`, com supervisor", e `e4cf1d5` traz o contêiner no compose e também um arquivo do supervisor que roda o worker direto na VPS. Needs Input: qual dos dois rodou em produção.
 
 Duas travas evitam lembrete repetido. Uma é o `withoutOverlapping()` no agendamento do comando (`d79772d`). A outra, pedida pela Juliana "se o worker atrasar", é um lock no cache por agendamento, válido por uma hora, antes de despachar (`8142e75`).
 
-A fila entrou em produção em 2020-02-17.
+A fila entrou em produção em 2020-02-17. Marcos avisou às 09h40, e o commit `d79772d` é das 16h10 do mesmo dia. As fontes não explicam a ordem.
 
 ## Consequências
 

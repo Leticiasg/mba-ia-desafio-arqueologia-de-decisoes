@@ -41,7 +41,7 @@ Needs Input: quem decidiu e quando. O código é de 2023-09-05, e a explicação
 
 ### Negativas
 
-- O time passa a cuidar diretamente do template no gerenciador da Meta e do token de acesso. Needs Input: quem cuida disso hoje.
+- O template precisa ser aprovado no gerenciador da Meta, e o canal precisa de um token de acesso (`WHATSAPP_TOKEN`). Needs Input: quem cuida dos dois.
 - A versão da API fica fixa na configuração (`WHATSAPP_API_VERSION`, padrão `v18.0`) e não mudou desde 2023. Needs Input: se existe acompanhamento das versões da API da Meta.
 
 ## Evidências

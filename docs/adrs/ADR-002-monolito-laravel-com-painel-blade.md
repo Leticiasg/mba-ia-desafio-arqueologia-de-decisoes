@@ -10,9 +10,9 @@ date: 2019-04-02
 
 ## Contexto
 
-No kickoff técnico de 2019-04-02, Helena, Rafael e Juliana fecharam o escopo do MVP para três clínicas parceiras:
+No kickoff técnico de 2019-04-02, Helena apresentou a Rafael e Juliana o escopo do MVP, combinado com três clínicas parceiras:
 
-- agenda por profissional;
+- agenda por profissional, com bloqueio de horários;
 - cadastro de pacientes;
 - marcação, remarcação e cancelamento pela recepção;
 - lembrete por e-mail;
@@ -45,11 +45,11 @@ Needs Input: se houve conversa antes do kickoff. O commit `92b00f0`, que remove 
 
 - O painel não tem build de JavaScript. Cada tela é uma view Blade, e o visual vem de um único CSS, `public/css/painel.css`, criado em `5a498bb` (`docs/ARQUITETURA.md`).
 - Há um só projeto para manter, que era um dos motivos da escolha.
-- Quando veio o app do paciente, em 2021, a API entrou no mesmo monólito, em `routes/api.php`, sem mexer no painel: "tudo blade. a api mora no mesmo monolito" (`contexto/slack/arquitetura.md`, 2021-02-17). Ver [ADR-007](ADR-007-api-rest-versionada-na-url.md).
+- Quando veio o app do paciente, em 2021, a API entrou no mesmo monólito, em `routes/api.php`: "tudo blade. a api mora no mesmo monolito" (`contexto/slack/arquitetura.md`, 2021-02-17). Ver [ADR-007](ADR-007-api-rest-versionada-na-url.md).
 
 ### Negativas
 
-- A própria ata deixou a decisão aberta a revisão se surgisse um app ou um front mais rico. Needs Input: se essa revisão aconteceu depois do app do paciente, em 2021, ou se houve decisão explícita de não fazê-la. As fontes não dizem.
+- A própria ata deixou a decisão aberta a revisão se surgisse um app ou um front mais rico. Em 2021, com o app do paciente, Rafael registrou que a API ficaria no mesmo monólito (Slack, 2021-02-17). Needs Input: se o painel em Blade também foi rediscutido. As fontes não dizem.
 - Needs Input: quais custos ou limites a escolha trouxe na prática. Nenhuma fonte registra consequência negativa.
 
 ## Evidências

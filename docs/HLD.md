@@ -57,9 +57,9 @@ flowchart LR
 | Scheduler | Um contêiner | Needs Input: como roda em produção |
 | Banco | PostgreSQL 16.15 | RDS ([Slack #arquitetura](../contexto/slack/arquitetura.md), 2021-06-07 e 2024-02-07). Needs Input: versão |
 | Redis | Redis 7.2.16 | ElastiCache (Slack, 2021-06-07; postmortem, 2022). Needs Input: versão |
-| Arquivos | `adobe/s3mock` 4.7.0, porta 9090, só simula o S3 | Bucket S3 sem acesso público (Slack, 2021-08-10) |
+| Arquivos | `adobe/s3mock` 4.7.0, porta 9090, só simula o S3 | Bucket S3 sem acesso público (Slack, 2021-08-10 e 2021-08-12) |
 
-A produção fica na AWS ([ADR-009](adrs/ADR-009-migracao-da-vps-para-a-aws.md)). Needs Input: rede, região e processo de deploy, que não estão no repositório.
+A produção fica na AWS ([ADR-009](adrs/ADR-009-migracao-da-vps-para-a-aws.md)). Em 2022, uma pipeline trocava o código nas instâncias, rodava a migration e reiniciava o worker (postmortem). O Slack cita também um ambiente de staging (2022-09-14 e 2023-07-05). Needs Input: rede, região, se o staging ainda existe e se o deploy continua assim. Nada disso está no repositório.
 
 ## 3. Componentes
 
@@ -123,6 +123,8 @@ Não há canal de e-mail para lembretes ([ADR-016](adrs/ADR-016-remocao-do-canal
 
 ### Lembrete
 
+As escolhas estão nas ADRs de [fila](adrs/ADR-005-lembretes-por-fila-no-redis.md), [SMS](adrs/ADR-006-sms-pelo-twilio-atras-da-interface-de-canal.md), [canais](adrs/ADR-014-whatsapp-como-canal-principal-com-fallback-sms.md) e [WhatsApp](adrs/ADR-015-whatsapp-pela-cloud-api-da-meta.md).
+
 ```mermaid
 sequenceDiagram
     participant S as scheduler
@@ -161,7 +163,7 @@ O "agora" usa o fuso de cada clínica. Se todos os canais falharem, o job é ten
 
 ### Cancelamento
 
-Ao mudar o status, a aplicação grava a mudança no log. Se a consulta foi cancelada, ela também marca como avisadas as entradas compatíveis da lista de espera. Nenhuma mensagem é enviada ao paciente nesse passo.
+Ao mudar o status, a aplicação grava a mudança no log. Se a consulta foi cancelada, ela também marca como avisadas as entradas da lista de espera com a mesma clínica e data, e com o mesmo profissional ou sem preferência. O serviço desejado não entra na comparação. Nenhuma mensagem é enviada ao paciente nesse passo.
 
 ## 5. Modelo de dados
 
@@ -220,7 +222,7 @@ A API é REST, devolve JSON e tem a versão na URL ([ADR-007](adrs/ADR-007-api-r
 | `POST /api/v1/agendamentos` | Marca ou reagenda | Sim |
 | `DELETE /api/v1/agendamentos/{id}` | Cancela | Sim |
 
-O limite é de 60 chamadas por minuto, por paciente ou por IP quando não há login. Needs Input: onde está o contrato atual da API.
+O limite é de 60 chamadas por minuto, por paciente ou por IP quando não há login. Desde 2025, o README do sistema listava rotas e campos de entrada (`dafd64b`). Needs Input: onde fica o contrato completo, com respostas e erros.
 
 ### Painel
 
@@ -271,10 +273,10 @@ Needs Input: metas de desempenho, volume de acessos e resultados de teste de car
 | Login do painel | E-mail e senha, sessão no Redis, proteção CSRF ([ADR-011](adrs/ADR-011-sessao-no-redis.md)) |
 | Login do app | Token opaco, guardado como hash no banco ([ADR-008](adrs/ADR-008-autenticacao-do-app-com-sanctum.md)) |
 | Senhas | Guardadas como hash |
-| Anexos | URL que vale 10 minutos ([ADR-010](adrs/ADR-010-anexos-no-s3-com-url-temporaria.md)). Em 2021, o bucket foi descrito com acesso público bloqueado e criptografia (Slack, 2021-08-10) |
+| Anexos | URL que vale 10 minutos ([ADR-010](adrs/ADR-010-anexos-no-s3-com-url-temporaria.md)). Em 2021, Thiago descreveu o bucket com acesso público bloqueado e criptografia e, dois dias depois, avisou que estava pronto (Slack, 2021-08-10 e 2021-08-12) |
 | Lembretes | WhatsApp só para quem aceitou ([ADR-014](adrs/ADR-014-whatsapp-como-canal-principal-com-fallback-sms.md)) |
 | Banco | Criptografia de disco no RDS ([e-mail da DPO](../contexto/emails/2022-05-03-dpo-criptografia.md), 2022-05-03) |
-| Segredos | Lidos do `.env`, que não é versionado. Needs Input: onde ficam as chaves de produção e quem tem acesso |
+| Segredos | Lidos do `.env`, que não é versionado. O `.env.example` traz `APP_KEY` e `CPF_HASH_KEY` fixas, para desenvolvimento. Needs Input: se a produção usa outras. Needs Input: onde ficam as chaves de produção e quem tem acesso |
 
 Os papéis `admin`, `recepcao` e `profissional` existem no cadastro, mas nenhuma rota os usa para permitir ou negar acesso.
 
@@ -284,7 +286,7 @@ Os papéis `admin`, `recepcao` e `profissional` existem no cadastro, mas nenhuma
 |---|---|
 | Erros | Exceções vão para o Sentry ([ADR-004](adrs/ADR-004-sentry-para-erros.md)) |
 | Logs | Pelo Laravel. O `.env.example` manda para a saída do contêiner (`stderr`). Sem essa configuração, vai para `storage/logs/laravel.log` |
-| Mudança de status | Log com agendamento, clínica, status antigo e novo, e usuário |
+| Mudança de status | Log com agendamento, clínica, status antigo e novo, e id de quem estava logado. Pelo painel é um usuário; pela API é um paciente, e o log não diferencia |
 | Falha de canal | Log de aviso com o paciente e o erro |
 | Jobs | Depois de 3 tentativas, vão para `failed_jobs` |
 | Saúde | `GET /health` mostra que a aplicação responde. Não testa banco, Redis nem S3 |
