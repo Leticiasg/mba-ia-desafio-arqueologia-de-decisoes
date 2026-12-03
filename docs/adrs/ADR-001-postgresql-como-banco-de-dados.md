@@ -34,12 +34,12 @@ Needs Input: o motivo da escolha. A frase da ata descreve o estado do ambiente (
 
 ### Negativas
 
-- O isolamento de 2019 usava o `search_path`, recurso do Postgres. Em 2022, a ata de tenancy avaliou o Row Level Security do próprio Postgres e o descartou pelo conflito com o pool de conexões e pela falta de domínio do time.
+- O isolamento de 2019 usava o `search_path`, recurso do Postgres, então o modelo de tenancy ficou ligado a esse banco até 2022 ([ADR-013](ADR-013-schema-unico-com-tenant-id.md)).
 - Needs Input: a versão do RDS em produção e a política de atualização. O compose segue as trocas de versão (`ea99585`, `3962b4f`, `c83bd4a`), mas o Slack de 2024-02-07 registra uma atualização do RDS sem dizer a versão.
 
 ## Evidências
 
 - Commits: `c5c258b` (2019-04-01, compose com `postgres:11` e `DB_CONNECTION=pgsql`), `ea99585` (Postgres 13), `3962b4f` (Postgres 15), `c83bd4a` (Postgres 16), `989d7cc` (tag fixa `postgres:16.15-alpine`).
 - Arquivos: `docker-compose.yml`, `.env.example`, `config/database.php`, `docs/ARQUITETURA.md`.
-- Rastros: `contexto/atas/2019-04-02-kickoff-tecnico.md` (seção 2); `contexto/atas/2022-05-20-reuniao-tenancy.md` (opção c); `docs/postmortems/2022-04-12-deploy-travado.md` (contexto da infraestrutura); `contexto/slack/arquitetura.md` (2021-06-07 e 2024-02-07).
+- Rastros: `contexto/atas/2019-04-02-kickoff-tecnico.md` (seção 2); `docs/postmortems/2022-04-12-deploy-travado.md` (contexto da infraestrutura); `contexto/slack/arquitetura.md` (2021-06-07 e 2024-02-07).
 - A data é a do commit `c5c258b`, o primeiro registro. A ata de 2019-04-02 vem depois e só confirma o que já estava configurado.

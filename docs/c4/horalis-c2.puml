@@ -48,6 +48,7 @@ note as ambiente
   PostgreSQL, Redis e adobe/s3mock (no lugar do S3, por HTTP).
   Em 2022 havia um balanceador na frente de duas instâncias do app.
   As fontes não confirmam o nginx nem o scheduler em produção.
+  Também não dizem se a entrada em produção usa HTTP ou HTTPS.
 end note
 
 SHOW_LEGEND()

@@ -51,7 +51,7 @@ Duas fontes dão motivos diferentes para a decisão.
 
 **Esta ADR adota a ata de 2022-05-20.** Ela foi escrita no dia da decisão, por quem participou dela, e trata a economia expressamente como efeito colateral. A mensagem de 2023 veio mais de um ano depois, e a ata não lista a Helena entre os participantes.
 
-Isso não quer dizer que a Helena estivesse longe do assunto. O e-mail da DPO de 2022-05-03 foi enviado ao Rafael e à Helena e agradece pela "explicação na call de ontem". Naquele momento a equipe ainda estava "avaliando" a mudança, e o Rafael respondeu que levaria o tema para a reunião do dia 20. O e-mail trata da proteção dos dados e não fala em economia.
+Isso não quer dizer que a Helena estivesse longe do assunto. O e-mail da DPO de 2022-05-03 foi enviado ao Rafael e à Helena e agradece pela "explicação na call de ontem". Naquele momento a equipe ainda estava "avaliando" a mudança, e o Rafael, ao repassar a resposta ao time técnico (a Helena não está entre os destinatários), disse que levaria o tema para a reunião do dia 20. O e-mail trata da proteção dos dados e não fala em economia.
 
 Needs Input: o que a Helena ouviu na call de 2022-05-02 sobre o motivo da mudança. Nenhuma fonte conta.
 

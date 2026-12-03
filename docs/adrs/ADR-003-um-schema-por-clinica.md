@@ -40,7 +40,7 @@ A implementação ficou com o Rafael e levou cerca de duas semanas. A Juliana aj
 
 ### Positivas
 
-- Dados de clínicas diferentes não dividem tabela, que era o que a orientação jurídica pedia (`docs/ARQUITETURA.md`).
+- Dados de clínicas diferentes não dividem tabela (`docs/ARQUITETURA.md`).
 - O mecanismo ficou pronto dentro do prazo do MVP. O Slack de 2019-05-14 registra o `search_path` e o `tenants:migrate` funcionando.
 
 ### Negativas
@@ -63,7 +63,7 @@ A implementação ficou com o Rafael e levou cerca de duas semanas. A Juliana aj
   - `827b1b7` (2022-06-28, remove o schema por clínica).
 - Arquivos que existiram até `827b1b7`: `app/Http/Middleware/DefinirSchemaTenant.php`, `app/Tenancy/GerenciadorSchemas.php`, `app/Console/Commands/TenantsMigrate.php` e `app/Console/Commands/CriarTenant.php`. Também `docs/ARQUITETURA.md` (seção "Banco de dados e clínicas").
 - Rastros:
-  - `contexto/atas/2019-04-02-kickoff-tecnico.md` (seção 3), que é a fonte do porquê. O `docs/ARQUITETURA.md` repete o mesmo motivo. As fontes não divergem.
+  - `contexto/atas/2019-04-02-kickoff-tecnico.md` (seção 3), que é a fonte do porquê. As fontes concordam no motivo (LGPD), mas não no que o advogado pediu. Na ata, ele recomendou isolar "da forma mais forte que for viável", e a reunião escolheu o schema. O `docs/ARQUITETURA.md` diz que o próprio isolamento por schema foi a orientação dele. Esta ADR adota a ata, escrita no dia da reunião.
   - `contexto/slack/arquitetura.md` (2019-05-14, 2020-02-12, 2021-02-18);
   - `docs/postmortems/2022-04-12-deploy-travado.md`;
   - `contexto/atas/2022-05-20-reuniao-tenancy.md`.

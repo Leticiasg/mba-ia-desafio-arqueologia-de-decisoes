@@ -12,7 +12,7 @@ depends-on: ADR-009
 
 ## Contexto
 
-Desde 2019 (`33e9bfb`), os exames e documentos que a recepção sobe ficavam no disco local do servidor, em `storage/app/anexos`. O download passava pelo Laravel (`docs/ARQUITETURA.md`). As fontes não registram discussão sobre essa escolha inicial.
+Desde 2019 (`33e9bfb`), os exames e documentos que a recepção sobe ficavam no disco local do servidor, no disco `anexos` do `config/filesystems.php`. O download passava pelo Laravel (`docs/ARQUITETURA.md`). As fontes não registram discussão sobre essa escolha inicial.
 
 Em 2021-08-09, já na AWS, Thiago colocou uma segunda instância da aplicação atrás do balanceador. Na manhã seguinte, a Clínica Movimento disse que "o anexo sumiu": um exame enviado de manhã dava 404 ao abrir, uma vez sim, outra não. Juliana explicou que o upload caía numa instância e o download na outra. Rafael mandou tirar a segunda instância até resolver.
 
@@ -41,7 +41,7 @@ Needs Input: por que 10 minutos de validade. O Slack diz só "poucos minutos".
 
 ### Positivas
 
-- Upload e download funcionam com qualquer número de instâncias. Marcos testou alternando entre elas e não teve erro (Slack, 2021-08-18).
+- Upload e download funcionam com as duas instâncias. Marcos testou alternando entre elas e não teve erro (Slack, 2021-08-18).
 - O arquivo nunca fica público. O acesso é pela URL que expira, e o bucket bloqueia acesso público.
 
 ### Negativas

@@ -316,7 +316,7 @@ Os riscos abaixo vêm da leitura do código. Não são incidentes registrados, a
 |---|---|---|
 | Lembrete repetido | O envio acontece antes de gravar `lembrete_enviado_em`. Já houve SMS repetido em 2024, por tempo limite mal ajustado (Slack, 2024-03-12) | Se a gravação falhar, o paciente recebe de novo |
 | Canal de lembrete no driver `log` | É o padrão dos canais. Ele grava o telefone e a mensagem inteira no log, e o job marca o lembrete como enviado | Sem a configuração certa, ninguém recebe nada, nenhum erro aparece e dados de pacientes ficam expostos no log |
-| Paciente sem telefone | Sem canal possível, o job falha 3 vezes e volta a ser criado quando a trava de 1 hora acaba | Nenhum lembrete e muitos erros repetidos |
+| Paciente sem telefone | O painel exige telefone, mas o banco aceita vazio. Nesse caso, sem canal possível, o job falha 3 vezes e volta a ser criado quando a trava de 1 hora acaba | Nenhum lembrete e muitos erros repetidos |
 | Feriados móveis parados em 2020 | `config/feriados.php` | A agenda oferece horários em feriados como o Carnaval |
 | Cancelamento de consulta já encerrada | A API cancela consultas em qualquer status, até `realizado` | Histórico e relatório de faltas errados |
 | Agenda ignorada no painel | O painel não confere o horário de atendimento do profissional | Consulta marcada fora do expediente |

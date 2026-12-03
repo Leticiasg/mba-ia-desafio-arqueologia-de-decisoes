@@ -36,7 +36,7 @@ Needs Input: se o Sentry é o serviço hospedado ou uma instalação própria, e
 
 ### Negativas
 
-- O alerta automático de erros depende de um serviço externo. As fontes também mostram erros percebidos por chamados de clientes (postmortem) e pela leitura do log (Slack, 2020-02-11).
+- Nas fontes, o Sentry é quem avisa dos erros de forma automática. Elas também mostram erros percebidos por chamados de clientes (postmortem) e pela leitura do log (Slack, 2020-02-11).
 - Uma das ações do postmortem foi criar um alerta para quando o mesmo erro passar de 500 eventos em 5 minutos. Esse alerta fica no Sentry, fora do repositório. Needs Input: se a ação foi feita. O Slack de 2022-04-20 confirma outra ação do postmortem, mas não essa.
 
 ## Evidências

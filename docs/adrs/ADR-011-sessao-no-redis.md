@@ -2,7 +2,7 @@
 status: Accepted
 date: 2021-08-10
 relates-to: ADR-010
-depends-on: ADR-005
+depends-on: [ADR-005, ADR-009]
 ---
 
 # ADR-011: Sessão do painel no Redis
@@ -12,6 +12,7 @@ depends-on: ADR-005
 - **Relações:**
   - relates to [ADR-010](ADR-010-anexos-no-s3-com-url-temporaria.md)
   - depends on [ADR-005](ADR-005-lembretes-por-fila-no-redis.md)
+  - depends on [ADR-009](ADR-009-migracao-da-vps-para-a-aws.md)
 
 ## Contexto
 
@@ -21,7 +22,7 @@ No mesmo incidente de 2021-08-10 que levou os anexos para o S3 ([ADR-010](ADR-01
 
 ## Opções consideradas
 
-1. **Sessão no Redis.** Era o serviço que já existia no ElastiCache para a fila ([ADR-005](ADR-005-lembretes-por-fila-no-redis.md)).
+1. **Sessão no Redis.** Era o serviço que já existia no ElastiCache, desde a ida para a AWS ([ADR-009](ADR-009-migracao-da-vps-para-a-aws.md)), para a fila ([ADR-005](ADR-005-lembretes-por-fila-no-redis.md)).
 2. Needs Input: se alguma outra opção foi considerada, como sessão no banco ou afinidade de sessão no balanceador. As fontes não citam nenhuma.
 
 ## Decisão
