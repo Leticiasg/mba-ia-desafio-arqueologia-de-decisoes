@@ -1,0 +1,52 @@
+@startuml horalis-c2
+!include <C4/C4_Container>
+
+LAYOUT_TOP_DOWN()
+title Horalis: containers (C2)
+
+Person(equipe, "Equipe da clínica", "Usa o painel no navegador")
+Person(paciente, "Paciente", "Usa o app e recebe lembretes")
+System_Ext(app_paciente, "App do paciente", "Aplicativo de celular")
+
+System_Boundary(horalis, "Horalis") {
+  Container(nginx, "nginx", "nginx", "Entrega os arquivos públicos e repassa o resto à aplicação")
+  Container(app, "app", "PHP 8.2, Laravel 10, PHP-FPM", "Atende o painel e a API do paciente")
+  Container(worker, "worker", "PHP 8.2, Laravel 10", "Lê as filas notificacoes e default e envia os lembretes")
+  Container(scheduler, "scheduler", "PHP 8.2, Laravel 10", "Enfileira lembretes a cada 10 minutos")
+  ContainerDb(pg, "Banco de dados", "PostgreSQL (Amazon RDS)", "Dados de todas as clínicas, separados por tenant_id")
+  ContainerDb(redis, "Redis", "Redis (Amazon ElastiCache)", "Fila, sessões, cache e travas")
+  ContainerDb(s3, "Armazenamento de anexos", "Amazon S3", "Exames e documentos dos agendamentos")
+}
+
+System_Ext(whatsapp, "WhatsApp Cloud API (Meta)", "Canal principal dos lembretes")
+System_Ext(twilio, "Twilio", "SMS de reserva")
+System_Ext(sentry, "Sentry", "Recebe os erros")
+
+Rel(equipe, nginx, "Usa o painel", "HTTP")
+Rel(paciente, app_paciente, "Usa", "Aplicativo de celular")
+Rel(app_paciente, nginx, "Chama a API /api/v1", "REST/JSON sobre HTTP")
+Rel(nginx, app, "Repassa requisições", "FastCGI, porta 9000")
+Rel(app, pg, "Lê e grava dados", "SQL, porta 5432")
+Rel(app, redis, "Guarda sessão e cache", "RESP, porta 6379")
+Rel(app, s3, "Grava anexos", "API S3 sobre HTTPS")
+Rel(equipe, s3, "Baixa anexo por URL temporária", "HTTPS")
+Rel(scheduler, pg, "Busca consultas sem lembrete", "SQL, porta 5432")
+Rel(scheduler, redis, "Cria travas e enfileira jobs", "RESP, porta 6379")
+Rel(worker, redis, "Lê a fila", "RESP, porta 6379")
+Rel(worker, pg, "Relê a consulta e grava o envio", "SQL, porta 5432")
+Rel(worker, whatsapp, "Envia lembrete", "HTTPS/JSON")
+Rel(worker, twilio, "Envia SMS", "HTTPS/formulário")
+Rel(whatsapp, paciente, "Entrega o lembrete", "WhatsApp")
+Rel(twilio, paciente, "Entrega o lembrete", "SMS")
+Rel(app, sentry, "Envia erros", "HTTPS")
+Rel(worker, sentry, "Envia erros", "HTTPS")
+Rel(scheduler, sentry, "Envia erros", "HTTPS")
+
+note as ambiente
+  RDS, ElastiCache e S3 são os nomes de produção que as fontes citam.
+  Em desenvolvimento, são contêineres:
+  PostgreSQL, Redis e adobe/s3mock (no lugar do S3, por HTTP).
+end note
+
+SHOW_LEGEND()
+@enduml

@@ -92,6 +92,10 @@ Não há canal de e-mail para lembretes ([ADR-016](adrs/ADR-016-remocao-do-canal
 | Painel | `app/Http/Controllers/`, `resources/views/` | Telas em Blade, montadas no servidor |
 | API | `app/Http/Controllers/Api/V1/`, `app/Http/Resources/` | Respostas JSON para o app |
 | Isolamento | `app/Tenancy/`, `app/Http/Middleware/IdentificarTenant.php` | Descobre a clínica e filtra as consultas por ela |
+| Rotas e middlewares | `routes/`, `app/Http/Kernel.php` | Conferem login, limite de chamadas da API e clínica |
+| Login | `app/Http/Controllers/Auth/`, `app/Http/Controllers/Api/V1/AuthController.php` | Abre a sessão do painel e cria o token do app |
+| Models | `app/Models/` | Acessam o banco, com o filtro da clínica e os campos criptografados |
+| Erros | `app/Exceptions/Handler.php` | Envia exceções ao Sentry |
 | Agenda | `app/Agenda/Disponibilidade.php` | Calcula horários livres, conflitos, feriados e bloqueios |
 | Lembretes | `app/Jobs/EnviarLembreteAgendamento.php`, `app/Lembretes/` | Monta a mensagem e escolhe o canal |
 | Anexos | `app/Anexos/ArmazenamentoAnexos.php` | Grava no S3 e gera a URL temporária |
@@ -279,7 +283,7 @@ Os papéis `admin`, `recepcao` e `profissional` existem no cadastro, mas nenhuma
 | Sinal | O que existe |
 |---|---|
 | Erros | Exceções vão para o Sentry ([ADR-004](adrs/ADR-004-sentry-para-erros.md)) |
-| Logs | Pelo Laravel. O canal padrão grava em `storage/logs/laravel.log` |
+| Logs | Pelo Laravel. O `.env.example` manda para a saída do contêiner (`stderr`). Sem essa configuração, vai para `storage/logs/laravel.log` |
 | Mudança de status | Log com agendamento, clínica, status antigo e novo, e usuário |
 | Falha de canal | Log de aviso com o paciente e o erro |
 | Jobs | Depois de 3 tentativas, vão para `failed_jobs` |

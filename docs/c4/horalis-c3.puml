@@ -1,0 +1,56 @@
+@startuml horalis-c3
+!include <C4/C4_Component>
+
+LAYOUT_TOP_DOWN()
+title Horalis: componentes do container app (C3)
+
+Person(equipe, "Equipe da clínica", "Usa o painel")
+Container(nginx, "nginx", "nginx", "Repassa as requisições do painel e do app do paciente")
+
+Container_Boundary(app, "app") {
+  Component(rotas, "Rotas e middlewares", "routes/, app/Http/Kernel.php", "Confere login, limite de chamadas da API e clínica")
+  Component(isolamento, "Isolamento", "IdentificarTenant, app/Tenancy", "Define a clínica da requisição e filtra por tenant_id")
+  Component(login, "Login", "LoginController, AuthController, Sanctum", "Abre a sessão do painel e cria o token do app")
+  Component(painel, "Painel", "Controllers e views Blade", "Agenda, agendamentos, pacientes, profissionais, anexos e lista de espera")
+  Component(api, "API v1", "Controllers Api/V1 e Resources", "Horários e agendamentos do paciente em JSON")
+  Component(agenda, "Agenda", "App\\Agenda\\Disponibilidade", "Horários livres, conflitos, feriados e bloqueios")
+  Component(anexos, "Anexos", "App\\Anexos\\ArmazenamentoAnexos", "Grava arquivos e gera URL de 10 minutos")
+  Component(cripto, "Hash do CPF", "App\\Criptografia\\HashCpf", "HMAC-SHA256 para buscar pelo CPF")
+  Component(models, "Models", "Eloquent, casts encrypted", "Acesso ao banco com filtro da clínica e campos criptografados")
+  Component(status, "Status", "Evento e listeners", "Grava no log e marca a lista de espera")
+  Component(erros, "Tratamento de erros", "App\\Exceptions\\Handler", "Envia exceções ao Sentry")
+}
+
+ContainerDb(pg, "Banco de dados", "PostgreSQL (Amazon RDS)", "Dados de todas as clínicas")
+ContainerDb(redis, "Redis", "Redis (Amazon ElastiCache)", "Sessões e cache")
+ContainerDb(s3, "Armazenamento de anexos", "Amazon S3", "Arquivos")
+System_Ext(sentry, "Sentry", "Recebe os erros")
+
+Rel(nginx, rotas, "Repassa requisições", "FastCGI")
+Rel(rotas, isolamento, "Define a clínica", "PHP")
+Rel(rotas, login, "Encaminha entrada e saída", "PHP")
+Rel(rotas, painel, "Encaminha", "PHP")
+Rel(rotas, api, "Encaminha", "PHP")
+Rel(rotas, redis, "Lê e grava sessão e limite de chamadas", "RESP")
+Rel(rotas, erros, "Entrega exceções", "PHP")
+Rel(login, isolamento, "Define a clínica no login do app", "PHP")
+Rel(login, models, "Confere credenciais e cria o token", "PHP")
+Rel(isolamento, models, "Busca a clínica e filtra as consultas", "PHP")
+Rel(painel, agenda, "Confere conflito e bloqueio", "PHP")
+Rel(painel, anexos, "Envia e baixa", "PHP")
+Rel(painel, cripto, "Busca paciente por CPF", "PHP")
+Rel(painel, models, "Lê e grava", "PHP")
+Rel(api, agenda, "Calcula horários e conflitos", "PHP")
+Rel(api, models, "Lê e grava em transação", "PHP")
+Rel(agenda, models, "Consulta a agenda", "PHP")
+Rel(anexos, models, "Grava os dados do arquivo", "PHP")
+Rel(models, cripto, "Atualiza o cpf_hash", "PHP")
+Rel(models, status, "Dispara a mudança de status", "Evento do Laravel")
+Rel(status, models, "Marca a lista de espera", "PHP")
+Rel(models, pg, "Consulta e grava", "SQL")
+Rel(anexos, s3, "Grava o arquivo", "API S3 sobre HTTPS")
+Rel(equipe, s3, "Baixa pela URL temporária", "HTTPS")
+Rel(erros, sentry, "Envia erros", "HTTPS")
+
+SHOW_LEGEND()
+@enduml
